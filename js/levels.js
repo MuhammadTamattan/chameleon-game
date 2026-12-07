@@ -29,8 +29,8 @@ export const LEVELS = [
     },
     platforms: [
       { id: 'l1_ground', x: 0, y: 640, w: 1280, h: 80, kind: 'moss-stone' },
-      { id: 'l1_step1', x: 350, y: 555, w: 165, h: 24, kind: 'vine-wood', oneWay: true },
-      { id: 'l1_mid', x: 545, y: 470, w: 215, h: 28, kind: 'moss-stone' },
+      { id: 'l1_step1', x: 345, y: 555, w: 170, h: 24, kind: 'vine-wood', oneWay: true },
+      { id: 'l1_mid', x: 535, y: 470, w: 245, h: 28, kind: 'moss-stone', oneWay: true },
       { id: 'l1_step2', x: 800, y: 390, w: 155, h: 24, kind: 'vine-wood', oneWay: true },
       { id: 'l1_upper', x: 965, y: 310, w: 265, h: 28, kind: 'moss-stone' },
     ],
@@ -147,14 +147,14 @@ export const LEVELS = [
 
       // Left & Right Canopy Split Lanes
       { id: 'l2_left_step', x: 55, y: 540, w: 125, h: 22, kind: 'vine-wood', oneWay: true },
-      { id: 'l2_left_canopy', x: 205, y: 455, w: 165, h: 24, kind: 'moss-stone' },
+      { id: 'l2_left_canopy', x: 205, y: 455, w: 165, h: 24, kind: 'moss-stone', oneWay: true },
       { id: 'l2_right_step', x: 1100, y: 540, w: 125, h: 22, kind: 'vine-wood', oneWay: true },
-      { id: 'l2_right_canopy', x: 910, y: 455, w: 165, h: 24, kind: 'moss-stone' },
+      { id: 'l2_right_canopy', x: 910, y: 455, w: 165, h: 24, kind: 'moss-stone', oneWay: true },
 
       // Center Canopy Hub & Upper Unstable Bridges
       { id: 'l2_center_step', x: 585, y: 495, w: 110, h: 22, kind: 'vine-wood', oneWay: true },
       { id: 'l2_unst_hub_l', x: 420, y: 432, w: 95, h: 24, kind: 'crumble', unstable: true, crumbleDuration: 2.0, regrowDelay: 5.0 },
-      { id: 'l2_center_hub', x: 550, y: 408, w: 180, h: 28, kind: 'moss-stone' },
+      { id: 'l2_center_hub', x: 550, y: 408, w: 180, h: 28, kind: 'moss-stone', oneWay: true },
       { id: 'l2_unst_hub_r', x: 765, y: 432, w: 95, h: 24, kind: 'crumble', unstable: true, crumbleDuration: 2.0, regrowDelay: 5.0 },
 
       // Upper Cistern Ledges
