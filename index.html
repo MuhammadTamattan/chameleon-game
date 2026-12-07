@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chameleon Archimedes — G1152</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1280" height="720" aria-label="Chameleon Archimedes Game Canvas"></canvas>
+
+    <!-- In-Game HUD Overlay -->
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-group hud-left">
+          <div class="hud-card level-badge">
+            <span class="hud-label">LEVEL</span>
+            <span id="hud-level-name" class="hud-value">1 — Gentle Jungle</span>
+          </div>
+          <div class="hud-card timer-badge">
+            <span class="hud-label">TIME</span>
+            <span id="hud-timer" class="hud-value mono">00:00.0</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-center">
+          <div class="hud-card water-status-card">
+            <span class="hud-label">WATER PARCELS</span>
+            <div id="hud-water-list" class="water-pills"></div>
+          </div>
+          <div class="hud-card pigment-card">
+            <span class="hud-label">PIGMENT [Q]</span>
+            <div class="pigment-indicator">
+              <span id="hud-pigment-dot" class="pigment-dot"></span>
+              <span id="hud-pigment-name" class="hud-value">CYAN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div class="hud-card danger-card" id="hud-danger-card">
+            <div class="danger-header">
+              <span class="hud-label">PREDATOR THREAT</span>
+              <span id="hud-danger-pct" class="hud-value mono">0%</span>
+            </div>
+            <div class="danger-track">
+              <div id="hud-danger-fill" class="danger-fill"></div>
+            </div>
+          </div>
+          <button id="btn-hud-restart" class="hud-icon-btn" title="Restart Level (R)" aria-label="Restart Level">
+            <span aria-hidden="true">↻</span>
+          </button>
+          <button id="btn-hud-pause" class="hud-icon-btn" title="Pause (ESC)" aria-label="Pause Game">
+            <span aria-hidden="true">❚❚</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="hud-tutorial-banner" class="hud-tutorial hidden">
+        <span class="tutorial-tag">GUIDE</span>
+        <span id="hud-tutorial-text"></span>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="hud-card mech-feedback-card" id="hud-mech-card">
+          <span class="hud-label">MECHANISM</span>
+          <span id="hud-mech-info" class="hud-value">Approach or click a wheel</span>
+          <div class="rotation-meter">
+            <div id="hud-mech-needle" class="rotation-needle"></div>
+          </div>
+        </div>
+
+        <div class="controls-strip">
+          <span><kbd>A</kbd><kbd>D</kbd> Move</span>
+          <span><kbd>W</kbd>/<kbd>Space</kbd> Jump</span>
+          <span><kbd>E</kbd> / Click Turn</span>
+          <span><kbd>Q</kbd> Shift Pigment</span>
+          <span><kbd>R</kbd> Restart</span>
+          <span><kbd>ESC</kbd> Pause</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="screen-menu" class="overlay-screen active">
+      <div class="menu-panel hero-panel">
+        <div class="game-id-pill">G1152 • ADVENTURE / PHYSICS PUZZLE</div>
+        <h1 class="game-title">
+          <span class="title-accent">Chameleon</span> Archimedes
+        </h1>
+        <p class="game-subtitle">
+          Shift chromatic pigments, link ancient vine-wheel mechanisms, and lift jungle spring water into the upper cisterns before the forest awakens.
+        </p>
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary">Play Adventure</button>
+          <button id="btn-level-select" class="btn btn-secondary">Select Level</button>
+          <div class="menu-row">
+            <button id="btn-how-to-play" class="btn btn-ghost">How to Play</button>
+            <button id="btn-settings" class="btn btn-ghost">Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Selection -->
+    <div id="screen-levels" class="overlay-screen">
+      <div class="menu-panel wide-panel">
+        <div class="panel-header">
+          <h2>Select Expedition</h2>
+          <button class="btn btn-small btn-ghost" data-back="menu">Back</button>
+        </div>
+        <div class="level-grid">
+          <div class="level-card" data-level="0">
+            <div class="level-thumb thumb-l1">
+              <span class="level-num">LEVEL 01</span>
+              <span id="badge-l1-clear" class="clear-badge hidden">CLEARED</span>
+            </div>
+            <h3>The Gentle Chromatic Jungle</h3>
+            <p>Learn pigment-shifting and connected Archimedes vine wheels to lift one water parcel into the sunlit cistern.</p>
+            <div class="level-meta">
+              <span>1 Water Parcel</span>
+              <span>Safe Platforms</span>
+              <span id="best-l1">Best: —</span>
+            </div>
+            <button class="btn btn-primary btn-start-level" data-level="0">Enter Level 1</button>
+          </div>
+
+          <div class="level-card" data-level="1">
+            <div class="level-thumb thumb-l2">
+              <span class="level-num">LEVEL 02</span>
+              <span id="badge-l2-clear" class="clear-badge hidden">CLEARED</span>
+            </div>
+            <h3>The Twin Cistern Challenge</h3>
+            <p>Master split canopy lanes, two water parcels, 2-second crumbling tiles, and watchful camouflage predators.</p>
+            <div class="level-meta">
+              <span>2 Water Parcels</span>
+              <span>Unstable Tiles • Predators</span>
+              <span id="best-l2">Best: —</span>
+            </div>
+            <button class="btn btn-primary btn-start-level" data-level="1">Enter Level 2</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How To Play / Controls -->
+    <div id="screen-howto" class="overlay-screen">
+      <div class="menu-panel wide-panel">
+        <div class="panel-header">
+          <h2>How to Play &amp; Controls</h2>
+          <button class="btn btn-small btn-ghost" id="btn-howto-back">Back</button>
+        </div>
+        <div class="howto-grid">
+          <div class="howto-section">
+            <h3>Explorer Controls</h3>
+            <ul class="key-list">
+              <li><span><kbd>A</kbd> / <kbd>←</kbd></span><span>Move Left</span></li>
+              <li><span><kbd>D</kbd> / <kbd>→</kbd></span><span>Move Right</span></li>
+              <li><span><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd></span><span>Jump</span></li>
+              <li><span><kbd>E</kbd> (or Hold)</span><span>Rotate Nearby Mechanism (+Shift: Reverse)</span></li>
+              <li><span><kbd>Q</kbd></span><span>Switch Mechanism Pigment</span></li>
+              <li><span>Mouse Left / Right Click</span><span>Select &amp; Rotate Mechanism (or Shift Pigment)</span></li>
+              <li><span><kbd>R</kbd></span><span>Restart Current Level</span></li>
+              <li><span><kbd>ESC</kbd></span><span>Pause / Resume</span></li>
+            </ul>
+          </div>
+          <div class="howto-section">
+            <h3>Jungle Mechanics</h3>
+            <div class="mechanic-tip">
+              <strong class="tip-cyan">Pigment-Shift Linkages:</strong>
+              Each vine belt glows Cyan, Magenta, Yellow, or Violet. A wheel only drives connected wheels whose belt matches its active pigment.
+            </div>
+            <div class="mechanic-tip">
+              <strong class="tip-aqua">Archimedes Water Lifting:</strong>
+              Spin linked wheels clockwise to carry water parcels from lower jungle pools up the vine spirals into the upper cisterns.
+            </div>
+            <div class="mechanic-tip">
+              <strong class="tip-amber">Unstable Floor Tiles (2.0s):</strong>
+              Cracked moss slabs begin shaking the instant you step on them and collapse completely after 2 seconds.
+            </div>
+            <div class="mechanic-tip">
+              <strong class="tip-danger">Camouflage Predator Eyes:</strong>
+              Stalling or turning unlinked/wrong gears raises predator threat. Fill the danger meter to 100% and the jungle strikes!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="screen-settings" class="overlay-screen">
+      <div class="menu-panel">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <button class="btn btn-small btn-ghost" id="btn-settings-back">Back</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Master Volume</span>
+            <input id="set-volume" type="range" min="0" max="100" value="75" />
+          </label>
+          <label class="setting-row toggle-row">
+            <span>Jungle Ambience &amp; Music</span>
+            <input id="set-music" type="checkbox" checked />
+          </label>
+          <label class="setting-row toggle-row">
+            <span>Sound Effects</span>
+            <input id="set-sfx" type="checkbox" checked />
+          </label>
+          <label class="setting-row toggle-row">
+            <span>Tutorial Hints</span>
+            <input id="set-hints" type="checkbox" checked />
+          </label>
+          <label class="setting-row toggle-row">
+            <span>Camera Shake</span>
+            <input id="set-shake" type="checkbox" checked />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="screen-pause" class="overlay-screen">
+      <div class="menu-panel compact-panel">
+        <h2>Expedition Paused</h2>
+        <p class="muted">The chromatic canopy holds its breath.</p>
+        <div class="menu-actions">
+          <button id="btn-resume" class="btn btn-primary">Resume</button>
+          <button id="btn-pause-restart" class="btn btn-secondary">Restart Level</button>
+          <button id="btn-pause-howto" class="btn btn-ghost">Controls &amp; Guide</button>
+          <button id="btn-pause-settings" class="btn btn-ghost">Settings</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="screen-win" class="overlay-screen">
+      <div class="menu-panel compact-panel win-panel">
+        <div class="outcome-badge win-badge">CISTERN RESTORED</div>
+        <h2 id="win-title">Level Complete!</h2>
+        <p id="win-subtitle" class="muted">The jungle blooms with chromatic water.</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Time</span>
+            <span id="win-time" class="stat-value mono">00:00.0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Peak Threat</span>
+            <span id="win-threat" class="stat-value mono">0%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Parcels</span>
+            <span id="win-parcels" class="stat-value mono">1 / 1</span>
+          </div>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-next-level" class="btn btn-primary">Next Level</button>
+          <button id="btn-win-replay" class="btn btn-secondary">Replay Level</button>
+          <button id="btn-win-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lose Screen -->
+    <div id="screen-lose" class="overlay-screen">
+      <div class="menu-panel compact-panel lose-panel">
+        <div class="outcome-badge lose-badge">JUNGLE PERIL</div>
+        <h2 id="lose-title">Captured by Shadows</h2>
+        <p id="lose-reason" class="muted">The camouflaged predators closed in.</p>
+        <div class="menu-actions">
+          <button id="btn-lose-retry" class="btn btn-primary">Try Again [R]</button>
+          <button id="btn-lose-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
