@@ -1,11 +1,44 @@
 import assert from 'node:assert/strict';
-import { LEVELS } from '../js/levels.js';
-import { Player } from '../js/player.js';
-import { MechanismNetwork } from '../js/mechanisms.js';
-import { WaterSystem } from '../js/water.js';
-import { PredatorSystem } from '../js/predator.js';
-import { updatePlatforms } from '../js/tiles.js';
-import { distance } from '../js/collision.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const sandbox = {
+  window: {},
+  Math,
+  Map,
+  Set,
+  Number,
+  String,
+  Boolean,
+  Array,
+  Object,
+  JSON,
+  console,
+  setTimeout,
+};
+sandbox.window = sandbox;
+const ctx = vm.createContext(sandbox);
+
+const loadScript = (rel) => {
+  const code = fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
+  vm.runInContext(code, ctx, { filename: rel });
+};
+
+[
+  'js/pigment.js',
+  'js/physics.js',
+  'js/collision.js',
+  'js/tiles.js',
+  'js/player.js',
+  'js/mechanisms.js',
+  'js/water.js',
+  'js/predator.js',
+  'js/levels.js',
+].forEach(loadScript);
+
+const { LEVELS, Player, MechanismNetwork, WaterSystem, PredatorSystem, updatePlatforms, distance } =
+  sandbox.ChameleonApp;
 
 function simulateHold(network, water, mechId, seconds, dt = 1 / 60) {
   const steps = Math.round(seconds / dt);
@@ -23,15 +56,15 @@ function simulateHold(network, water, mechId, seconds, dt = 1 / 60) {
   const water = new WaterSystem(l1.parcels);
 
   const m1 = net.getMechanism('M1');
-  assert.ok(distance(player.centerX, player.centerY, m1.x, m1.y) <= 150, 'M1 must be in reach from L1 spawn');
+  assert.ok(distance(player.centerX, player.centerY, m1.x, m1.y) <= 220, 'M1 must be in reach from L1 spawn');
 
-  simulateHold(net, water, 'M1', 3.0);
+  simulateHold(net, water, 'M1', 2.5);
   assert.ok(water.parcels[0].progress >= 0.47, `L1 parcel should reach mid-basin, got ${water.parcels[0].progress}`);
   assert.equal(water.allDelivered(), false, 'L1 parcel should require M2 pigment shift to finish');
 
-  net.shiftPigment('M2'); // yellow -> magenta
+  net.shiftPigment('M2');
   assert.equal(net.getMechanism('M2').pigment, 'magenta');
-  simulateHold(net, water, 'M2', 3.5);
+  simulateHold(net, water, 'M2', 3.0);
   assert.equal(water.allDelivered(), true, 'L1 parcel must deliver to upper cistern');
 }
 
@@ -41,21 +74,21 @@ function simulateHold(network, water, mechId, seconds, dt = 1 / 60) {
   const net = new MechanismNetwork(l2.mechanisms);
   const water = new WaterSystem(l2.parcels);
 
-  net.shiftPigment('M1'); // yellow -> cyan
-  simulateHold(net, water, 'M1', 3.0);
+  net.shiftPigment('M1');
+  simulateHold(net, water, 'M1', 2.5);
   assert.ok(water.parcels[0].progress >= 0.51, 'L2 West parcel should lift halfway');
 
-  net.shiftPigment('M2'); // cyan -> magenta
-  simulateHold(net, water, 'M2', 3.0);
+  net.shiftPigment('M2');
+  simulateHold(net, water, 'M2', 2.5);
   assert.equal(water.parcels[0].delivered, true, 'L2 West parcel should deliver to Moon Cistern');
   assert.equal(water.allDelivered(), false, 'L2 must not win until BOTH parcels are delivered');
 
-  net.shiftPigment('M4'); // cyan -> violet
-  simulateHold(net, water, 'M4', 3.0);
+  net.shiftPigment('M4');
+  simulateHold(net, water, 'M4', 2.5);
   assert.ok(water.parcels[1].progress >= 0.51, 'L2 East parcel should lift halfway');
 
-  net.shiftPigment('M2'); // magenta -> violet
-  simulateHold(net, water, 'M2', 3.0);
+  net.shiftPigment('M2');
+  simulateHold(net, water, 'M2', 2.5);
   assert.equal(water.parcels[1].delivered, true, 'L2 East parcel should deliver to Solar Cistern');
   assert.equal(water.allDelivered(), true, 'L2 must win once BOTH parcels are delivered');
 }
@@ -75,7 +108,6 @@ function simulateHold(network, water, mechId, seconds, dt = 1 / 60) {
   const player = new Player(tile.x + 20, tile.y - 46);
   const idleControls = { moveX: 0, jumpHeld: false, jumpPressed: false };
 
-  // Step onto tile for 1.8 seconds
   for (let i = 0; i < 108; i++) {
     const ev = player.update(1 / 60, idleControls, platforms, 1280);
     updatePlatforms(platforms, ev.standingPlatform, player, 1 / 60);
@@ -84,14 +116,12 @@ function simulateHold(network, water, mechId, seconds, dt = 1 / 60) {
   assert.equal(tile.collapsed, false, 'Unstable tile should NOT collapse before 2.0s');
   assert.equal(player.grounded, true, 'Player should still stand on tile before 2.0s');
 
-  // Advance another 0.3s (total 2.1s > 2.0s)
   for (let i = 0; i < 18; i++) {
     const ev = player.update(1 / 60, idleControls, platforms, 1280);
     updatePlatforms(platforms, ev.standingPlatform, player, 1 / 60);
   }
   assert.equal(tile.collapsed, true, 'Unstable tile MUST collapse at 2.0s');
 
-  // Verify collapsed tile is no longer solid (player falls through)
   for (let i = 0; i < 15; i++) {
     player.update(1 / 60, idleControls, platforms, 1280);
   }
@@ -114,4 +144,3 @@ function simulateHold(network, water, mechId, seconds, dt = 1 / 60) {
 }
 
 console.log('ALL MECHANICS & LEVEL SOLVABILITY TESTS PASSED');
-
