@@ -87,10 +87,13 @@ export function drawPlatforms(ctx, platforms, time) {
         ctx.textAlign = 'center';
         ctx.fillText(`${p.timer.toFixed(1)}s`, x + p.w * 0.5, y - 17);
       } else {
-        ctx.fillStyle = 'rgba(255, 217, 74, 0.8)';
+        ctx.fillStyle = 'rgba(10, 22, 18, 0.82)';
+        roundRect(ctx, x + p.w * 0.5 - 16, y - 18, 32, 14, 4);
+        ctx.fill();
+        ctx.fillStyle = '#ffd94a';
         ctx.font = 'bold 10px Segoe UI, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('2.0s', x + p.w * 0.5, y - 6);
+        ctx.fillText('2.0s', x + p.w * 0.5, y - 7);
       }
     } else {
       // Carved mossy jungle stone platform
@@ -406,6 +409,10 @@ export function drawMechanismNetwork(ctx, network, time, nearMechId, hoverMechId
     // Label & interaction badge
     ctx.textAlign = 'center';
     ctx.font = 'bold 11px Segoe UI, sans-serif';
+    const labelW = ctx.measureText(m.label).width + 14;
+    ctx.fillStyle = 'rgba(5, 20, 17, 0.78)';
+    roundRect(ctx, -labelW * 0.5, m.radius + 10, labelW, 18, 6);
+    ctx.fill();
     ctx.fillStyle = '#e7fff9';
     ctx.fillText(m.label, 0, m.radius + 23);
 
@@ -446,3 +453,4 @@ export function roundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y, x + w, y, rad);
   ctx.closePath();
 }
+

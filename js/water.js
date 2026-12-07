@@ -152,3 +152,4 @@ export class WaterSystem {
     return this.parcels.filter((p) => p.delivered).length;
   }
 }
+

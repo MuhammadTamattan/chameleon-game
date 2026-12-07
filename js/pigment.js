@@ -52,3 +52,4 @@ export function isLinkActive(sourceMech, link) {
   if (!sourceMech || !link) return false;
   return sourceMech.pigment === link.pigment;
 }
+

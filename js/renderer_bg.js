@@ -112,3 +112,4 @@ export function drawJungleBackground(ctx, width, height, time, theme, parallaxX 
   ctx.fillStyle = mist;
   ctx.fillRect(0, height - 170, width, 170);
 }
+

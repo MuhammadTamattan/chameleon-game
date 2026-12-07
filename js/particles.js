@@ -125,3 +125,4 @@ export class ParticleSystem {
     this.particles.length = 0;
   }
 }
+

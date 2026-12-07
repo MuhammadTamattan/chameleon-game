@@ -31,3 +31,4 @@ export function lerp(a, b, t) {
 export function applyGravity(actor, dt) {
   actor.vy = Math.min(PHYSICS.MAX_FALL_SPEED, actor.vy + PHYSICS.GRAVITY * dt);
 }
+

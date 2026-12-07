@@ -97,3 +97,4 @@ export function resolveActorPlatforms(actor, platforms, dt, worldWidth = 1280) {
 
   return actor.standingPlatform;
 }
+

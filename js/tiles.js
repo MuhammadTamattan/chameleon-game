@@ -56,3 +56,4 @@ export function updatePlatforms(platforms, standingPlatform, player, dt) {
 
   return events;
 }
+

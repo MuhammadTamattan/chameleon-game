@@ -39,8 +39,8 @@ export const LEVELS = [
         id: 'M1',
         label: 'Sun-Root Wheel',
         x: 245,
-        y: 590,
-        radius: 42,
+        y: 576,
+        radius: 40,
         pigment: 'cyan',
         availablePigments: ['cyan', 'yellow'],
         drivenOnly: false,
@@ -86,8 +86,8 @@ export const LEVELS = [
           { x: 1115, y: 274 },
         ],
         stages: [
-          { minProgress: 0.0, maxProgress: 0.48, driverMechId: 'M2', requiredSign: 1, speedPerRad: 0.068 },
-          { minProgress: 0.48, maxProgress: 1.0, driverMechId: 'M3', requiredSign: 1, speedPerRad: 0.068 },
+          { minProgress: 0.0, maxProgress: 0.48, driverMechId: 'M2', requiredSign: 1, speedPerRad: 0.085 },
+          { minProgress: 0.48, maxProgress: 1.0, driverMechId: 'M3', requiredSign: 1, speedPerRad: 0.085 },
         ],
       },
     ],
@@ -166,8 +166,8 @@ export const LEVELS = [
         id: 'M1',
         label: 'West Drive Wheel',
         x: 135,
-        y: 585,
-        radius: 40,
+        y: 576,
+        radius: 39,
         pigment: 'yellow',
         availablePigments: ['yellow', 'cyan'],
         drivenOnly: false,
@@ -205,8 +205,8 @@ export const LEVELS = [
         id: 'M4',
         label: 'East Drive Wheel',
         x: 1145,
-        y: 585,
-        radius: 40,
+        y: 576,
+        radius: 39,
         pigment: 'cyan',
         availablePigments: ['cyan', 'violet'],
         drivenOnly: false,
@@ -266,8 +266,8 @@ export const LEVELS = [
           { x: 120, y: 212 },
         ],
         stages: [
-          { minProgress: 0.0, maxProgress: 0.52, driverMechId: 'M3', requiredSign: 1, speedPerRad: 0.072 },
-          { minProgress: 0.52, maxProgress: 1.0, driverMechId: 'M6', requiredSign: 1, speedPerRad: 0.072 },
+          { minProgress: 0.0, maxProgress: 0.52, driverMechId: 'M3', requiredSign: 1, speedPerRad: 0.088 },
+          { minProgress: 0.52, maxProgress: 1.0, driverMechId: 'M6', requiredSign: 1, speedPerRad: 0.088 },
         ],
       },
       {
@@ -286,8 +286,8 @@ export const LEVELS = [
           { x: 1160, y: 212 },
         ],
         stages: [
-          { minProgress: 0.0, maxProgress: 0.52, driverMechId: 'M5', requiredSign: 1, speedPerRad: 0.072 },
-          { minProgress: 0.52, maxProgress: 1.0, driverMechId: 'M7', requiredSign: 1, speedPerRad: 0.072 },
+          { minProgress: 0.0, maxProgress: 0.52, driverMechId: 'M5', requiredSign: 1, speedPerRad: 0.088 },
+          { minProgress: 0.52, maxProgress: 1.0, driverMechId: 'M7', requiredSign: 1, speedPerRad: 0.088 },
         ],
       },
     ],
@@ -297,7 +297,7 @@ export const LEVELS = [
       const m2 = state.mechanisms.getMechanism('M2');
       const m4 = state.mechanisms.getMechanism('M4');
       if (west.delivered && east.delivered) return 'Both cisterns restored!';
-      if (west.progress < 0.5) {
+      if (west.progress < 0.519) {
         return m1.pigment !== 'cyan'
           ? 'Shift West Drive Wheel to CYAN [Q] and spin it to raise Moon Spring halfway.'
           : 'Keep spinning West Drive Wheel [E] to lift Moon Spring to the mid-screw!';
@@ -307,7 +307,7 @@ export const LEVELS = [
           ? 'Cross the 2s unstable bridges to Center Hub and shift it to MAGENTA [Q]!'
           : 'Spin Center Hub [E] to send Moon Spring into the Moon Cistern!';
       }
-      if (east.progress < 0.5) {
+      if (east.progress < 0.519) {
         return m4.pigment !== 'violet'
           ? 'Cross right to East Drive Wheel and shift it to VIOLET [Q]!'
           : 'Spin East Drive Wheel [E] to lift Solar Spring halfway!';
@@ -318,3 +318,4 @@ export const LEVELS = [
     },
   },
 ];
+

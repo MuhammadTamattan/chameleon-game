@@ -193,7 +193,7 @@ export class Game {
 
     // Check abyss fall lose condition
     if (this.level.hasPit && this.player.y > this.height + 35) {
-      this._triggerLose('The explorer slipped into the deep chromatic ravine!');
+      this._triggerLose('The explorer slipped into the deep chromatic ravine!', 'Fell into the Ravine');
       return;
     }
 
@@ -387,12 +387,12 @@ export class Game {
     });
   }
 
-  _triggerLose(reason) {
+  _triggerLose(reason, title = 'Captured by Shadows') {
     this.mode = 'lost';
     this.audio.playLose();
     this.renderer.triggerShake(8, 0.35);
     this._syncHud();
-    this.ui.showLoseScreen(reason);
+    this.ui.showLoseScreen(reason, title);
   }
 
   _syncHud() {
@@ -432,3 +432,4 @@ export class Game {
     );
   }
 }
+

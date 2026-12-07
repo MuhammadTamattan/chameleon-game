@@ -259,7 +259,8 @@ export class UIManager {
     this.showScreen('win');
   }
 
-  showLoseScreen(reason) {
+  showLoseScreen(reason, title = 'Captured by Shadows') {
+    document.getElementById('lose-title').textContent = title;
     document.getElementById('lose-reason').textContent = reason;
     this.showScreen('lose');
   }
@@ -328,3 +329,4 @@ export class UIManager {
     }
   }
 }
+

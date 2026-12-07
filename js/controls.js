@@ -193,3 +193,4 @@ export class Controls {
     this.canvas.removeEventListener('wheel', this._onWheel);
   }
 }
+

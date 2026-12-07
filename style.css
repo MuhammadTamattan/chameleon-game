@@ -75,11 +75,18 @@ html, body {
   padding: 12px 16px;
 }
 
-.hud-top, .hud-bottom {
+.hud-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+
+.hud-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 }
 
 .hud-group {
@@ -210,17 +217,22 @@ html, body {
 }
 
 .hud-tutorial {
-  align-self: center;
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(780px, 92%);
   display: flex;
   align-items: center;
   gap: 9px;
   background: rgba(6, 24, 21, 0.88);
   border: 1px solid rgba(46, 242, 226, 0.42);
   border-radius: 999px;
-  padding: 6px 15px;
-  font-size: 12.5px;
+  padding: 5px 15px;
+  font-size: 12px;
   color: #dffef7;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
 }
 
 .tutorial-tag {
@@ -652,3 +664,4 @@ kbd {
     display: none;
   }
 }
+
